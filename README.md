@@ -1,207 +1,206 @@
+---
+title: "Replication package for: Bayesian Indicator-Saturated Regression"
+subtitle: "Lucas D. Konrad, Lukas Vashold and Jesus Crespo Cuaresma. The Econometrics Journal, manuscript MS3830"
+date: "December 2026"
+geometry: margin=2.3cm
+fontsize: 10pt
+colorlinks: true
+---
+
 # Overview
 
-This repository contains all necessary files to reproduce results in the paper 'Bayesian Indicator-Saturated Regression' by Konrad, Vashold and Crespo Cuaresma.
+This package contains the data and the R code that produce all figures in the paper *Bayesian Indicator-Saturated Regression* and in its Online Appendix. The paper and the Online Appendix contain no tables with computed results; all reported results are shown in Figures 1–4 and S1–S7.
 
-It is organized into two main components: 
+The package has two parts:
 
-- **Simulation Study**: replicates results in Section 3 of the manuscript as well as Sections S1 and S4 in the Online Appendix. 
+- **Simulation study.** Reproduces the results in Section 3 of the paper and in Sections S1 and S4 of the Online Appendix (Figures 1, 2, 3 and S1–S6).
+- **Transport emissions and climate policies.** Reproduces the results in Section 4 of the paper and in Section S5 of the Online Appendix (Figures 4 and S7).
 
-- **Transport Emissions and Climate Policies**: replicates results in Section 4 of the manuscript as well as Section S5 in the Online Appendix.
+`main.R` in the root folder runs everything that can run on a laptop and writes every figure to `output/` (about 20 minutes; see *Instructions to replicators*). The Monte Carlo estimations behind Figures 2, 3, S4, S5 and S6 ran on a computing cluster. Their results are provided in `output/simulation/`, and the scripts to re-run them are in `scripts/adapted_for_cluster/`.
 
-
-# Data availability
-
-All data sources are publicly available.
-
-The transport emissions and covariate data used for the analysis in Section 4 are provided by Koch et al (2022a) and are hosted on Zenodo ([doi:10.5281/zenodo.6768563](https://doi.org/10.5281/zenodo.6768563)).
-
-## Statement about Rights
-
-We certify that the author(s) of the manuscript have legitimate access to and permission to use the data used in this manuscript.
-
-We certify that the author(s) have documented permission to redistribute and publish the data contained in this replication package. The empirical data are publicly available from Zenodo, and no restricted or confidential data are included.
+The code is also available at <https://github.com/konradld/EctJ_Bayesian_ISR>. Updates and the latest version of the method are in the [bisam](https://github.com/konradld/bisam) (Bayesian Indicator-Saturated Models) repository.
 
 
-# Hardware and Software
+# Data availability and provenance statements
 
-## Hardware 
+## Statement about rights
 
-The following hardware was used to generate the outputs included in the manuscript and Online Appendix:
+- [x] We certify that the author(s) of the manuscript have legitimate access to and permission to use the data used in this manuscript.
+- [x] We certify that the author(s) of the manuscript have documented permission to redistribute/publish the data contained within this replication package. The data are published on Zenodo by Koch et al. (2022b) under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), which permits redistribution with attribution.
 
-- Lenovo ThinkPad X13 Yoga Gen 2 (used for replication estimation and creation of paper figures):
-  - Intel(R) Core(TM) i5-1134G7 @ 2.4GHz
-  - 16 GB RAM
-  
-- High-performance computing cluster (used for simulation estimation): 
-  - Lenovo ThinkSystem SR650 V2
-  - 26 computing nodes, each with two Intel Xeon Platinum 8358 processors, with 32 cores per processor, running at 2.6 GHz
-  - 8 GB RAM used for each computing instance (task); up to 15 TB available
+## Summary of availability
 
-## Software:
+- [x] All data **are** publicly available.
+- [ ] Some data **cannot be made** publicly available.
+- [ ] **No data can be made** publicly available.
 
-- Local environment (used for creation of paper figures):
-  - Windows 11 Enterprise 25H2 (x64)
-  - R (4.6.0)
-    - required packages: `mombf`, `sparseMatrixStats`, `mvtnorm`, `Matrix`, `matrixStats`, `dplyr`, `glmnet`, `RcppEigen`, `extraDistr`, `stringr`, `gets`, `getspanel`, `ggplot2`, `invgamma`
-    - All packages except `mombf` and `sparseMatrixStats` can be installed using `install.packages("pkg-name")`.
-    - `sparseMatrixStats` can be installed from Bioconductor with `remotes::install_bioc("sparseMatrixStats")`
-    - Use bespoke `mombf` version 3.5.4 for exact reproduction of results (see installation instructions below). 
+## Details on each data source
 
-- High-performance computing cluster (used for simulation estimation):
-  - Linux 5.15.0.173.generic kernel
-  - Ubuntu 22.04.5 LTS distribution
-  - SLURM job scheduler
+- Data file: `data/CO2DriversEU_dataset_CLEAN.csv`. Source: Koch et al. (2022b), Zenodo, doi:10.5281/zenodo.6768563. Provided in the package: yes. Licence: CC BY 4.0.
+
+**Road transport emissions and covariates (Section 4).** The data on road transport CO~2~ emissions, GDP and population used in Section 4 are taken from the replication package of Koch et al. (2022a), published on Zenodo as Koch et al. (2022b), version v1, <https://doi.org/10.5281/zenodo.6768563>. In that package, emissions come from the Emissions Database for Global Atmospheric Research (EDGAR) v5.0 (Crippa et al., 2019), and GDP and population come from World Bank Open Data. The file is free to download, requires no registration and has no monetary cost. A copy is included as `data/CO2DriversEU_dataset_CLEAN.csv` (comma-separated text, 1,550 rows: 31 European countries, 1969–2018). `data/source.txt` records its origin.
+
+The analysis uses the 15 countries Austria, Belgium, Denmark, Finland, France, Germany, Greece, Ireland, Italy, Luxembourg, Netherlands, Portugal, Spain, Sweden and United Kingdom for the years 1995–2018, and the following variables:
+
+| Variable | Description |
+|------------------------|------------------------------------------------------------|
+| `country` | Country name |
+| `year` | Calendar year |
+| `ltransport.emissions` | Log of road transport CO~2~ emissions (`transport.emissions`); dependent variable |
+| `lgdp` | Log of GDP (`gdp`) |
+| `lgdp_sq` | Square of `lgdp` |
+| `lpop` | Log of population (`pop`) |
+
+The remaining columns of the file (`const`, the levels `gdp`, `pop` and `transport.emissions`, the lags `L1.*`, the per-capita variables `*_pc` and the group-specific variables `*_EU15` and `*_EU16`) are part of the file as distributed by Koch et al. (2022b) and are not used. Units and definitions follow Koch et al. (2022a, 2022b).
+
+**Simulated data (Section 3 and Online Appendix).** All data for the simulation study are generated by the code in this package (`R/contr_sim_breaks_fun.R`).
+
+No data in this package contain information on individuals.
 
 
-# Repository Installation
+# Computational requirements
 
-1. Clone this repository:
-```bash
-# In your terminal
-git clone https://github.com/konradld/EctJ_climate_policy_breaks.git
-cd EctJ_climate_policy_breaks
-```
+## Software
 
-2. Install the modified `mombf` package from the repository root:
+- R. The results in the paper were produced with R 4.6.0 on Windows 11 Enterprise 25H2 (x64) for the figures and the empirical application, and with R 4.5.1 on Ubuntu 22.04.5 LTS (SLURM job scheduler) for the Monte Carlo study.
+- R packages: `mombf` (bundled version 3.5.4, see below), `dplyr`, `stringr`, `ggplot2`, `forcats`, `scales`, `fixest`, `Matrix`, `matrixStats`, `MatrixModels`, `RcppEigen`, `extraDistr`, `invgamma`, `mvtnorm`, `glmnet`, `gets`, `getspanel`, and `sparseMatrixStats` (Bioconductor). `stochvol` is needed only for the optional stochastic-volatility variant of the estimator, which is not used in the paper.
+- All packages except `mombf` and `sparseMatrixStats` can be installed from CRAN with `install.packages()`. `sparseMatrixStats` is installed from Bioconductor; the installation script for `mombf` below does this.
+- **`mombf`.** The results use a modified version of `mombf` 3.5.4 (Rossell et al.), bundled in source form in `inst/mombf_3.5.4/mombf/`. `inst/install_bespoke_mombf_3.5.4.R` installs it, including `sparseMatrixStats`. The package contains C++ code, so a compiler is needed: Rtools on Windows, the Xcode command line tools on macOS, or `r-base-dev` on Linux.
+
 ```r
+# from the root folder of the package
+install.packages(c("remotes", "Rcpp", "RcppArmadillo", "dplyr", "stringr", "ggplot2",
+                   "forcats", "scales", "fixest", "Matrix", "matrixStats", "MatrixModels",
+                   "RcppEigen", "extraDistr", "invgamma", "mvtnorm", "glmnet", "gets",
+                   "getspanel", "ncvreg", "mgcv", "glasso", "intervals", "mclust",
+                   "pracma", "survival"))
 source("inst/install_bespoke_mombf_3.5.4.R")
 ```
 
+**Tested environment.** Before submission, `main.R` was run from this package on Ubuntu 24.04 with R 4.3.3 and `mombf` 3.5.4 (bundled), `dplyr` 1.1.4, `stringr` 1.5.1, `ggplot2` 3.4.4, `forcats` 1.0.0, `scales` 1.3.0, `fixest` 0.14.2, `Matrix` 1.6.5, `matrixStats` 1.2.0, `MatrixModels` 0.5.3, `RcppEigen` 0.3.4.0.0, `extraDistr` 1.10.0, `invgamma` 1.2, `mvtnorm` 1.2.4, `glmnet` 4.1.8, `gets` 0.40 and `getspanel` 0.2.2.
+
+## Hardware
+
+- Laptop (figures and empirical application): Lenovo ThinkPad X13 Yoga Gen 2, Intel Core i5-1134G7 at 2.4 GHz, 16 GB RAM.
+- Computing cluster (Monte Carlo study): Lenovo ThinkSystem SR650 V2, 26 computing nodes, each with two Intel Xeon Platinum 8358 processors (32 cores each, 2.6 GHz); 8 GB RAM per task.
+
+## Running time
+
+| Program | Running time on the laptop (seconds) |
+|----------------------------------------|----------------------------------------|
+| `00_imom_pdf_fig_1.R` | < 1 |
+| `05_prior_rates_fig_S1.R` | 15 |
+| `10_simulation_estimation_example.R` | 168 |
+| `11_simulation_figs_2-3-S4.R` | 18 for Figure 2 or 3, 38 for Figure S4 |
+| `12_simulation_figs_S2-S3.R` | 408 per figure |
+| `13_simulation_figs_S5-S6.R` | 80 per figure |
+| `20_emissions_estimation.R` | 2,500 for Figure 4, 3,000 for Figure S7 |
+| `21_emissions_figs_4-S7.R` | 5 per figure |
+| `main.R` (default options) | about 1,100 (about 6,600 with `RERUN_EMISSIONS_ESTIMATION <- TRUE`) |
 
-# Directory Structure
+| Program (cluster) | Running time per task (seconds) | Number of tasks |
+|------------------------------------------|------------------------|------------------------|
+| `01_simulation_estimation_SD.R` | 200 | 1,400 |
+| `02_simulation_estimation_BN.R` | 200 | 2,000 |
+| `03_simulation_estimation_variations.R` | 200–3,000, depending on the specification | 7,800 (13 specifications × 600) |
 
-## inst
+The total time of the Monte Carlo study depends on how many tasks run in parallel.
 
-Contains installation files for the modified `mombf` package (see installation instructions above). 
 
+# Description of programs and files
 
-## R 
+| Folder or file | Content |
+|----------------------------------------------|----------------------------------------------------|
+| `main.R` | Master script; runs the programs below in order and writes logs to `output/logs/` |
+| `R/contr_sim_breaks_fun.R` | Simulates panel data with structural breaks and outliers of given sizes and locations |
+| `R/estimate_bisam_fun.R` | Estimates the Bayesian indicator-saturated model (BISAM); the main function of the package |
+| `R/pip_window_fun.R` | Computes window posterior inclusion probabilities (PIPs) and selects breaks with the window rule |
+| `scripts/00_imom_pdf_fig_1.R` | Figure 1: density of the iMOM prior for two scale parameters |
+| `scripts/05_prior_rates_fig_S1.R` | Figure S1: evidence accumulation for different slab priors; also writes `output/prior_rate_comparison.RDS` |
+| `scripts/10_simulation_estimation_example.R` | Example of a single simulation run (not needed for any figure) |
+| `scripts/11_simulation_figs_2-3-S4.R` | Figures 2, 3 and S4 from the Monte Carlo results |
+| `scripts/12_simulation_figs_S2-S3.R` | Figures S2 and S3: one simulated data set per design with the BISAM fit |
+| `scripts/13_simulation_figs_S5-S6.R` | Figures S5 and S6 from the Monte Carlo results for the design variations |
+| `scripts/20_emissions_estimation.R` | Estimates BISAM and GETS on the emissions data (Section 4) |
+| `scripts/21_emissions_figs_4-S7.R` | Figures 4 and S7 from the estimation results |
+| `scripts/adapted_for_cluster/` | Monte Carlo estimations (`01_…`, `02_…`, `03_…`) and an example SLURM job file |
+| `inst/` | Source of the modified `mombf` 3.5.4 package and its installation script |
+| `data/` | Emissions data (see *Data availability*) |
+| `output/simulation/2026-07-24_SD/`, `…_BN/`, `…_variations/` | Monte Carlo results (one `.RDS` file per replication) |
+| `output/emissions/2026-07-21/` | BISAM and GETS estimation results for Figures 4 and S7 |
 
-Contains the core functions used to simulate data, estimate the Bayesian ISR model, and summarize model output. These files are sourced when when running scripts in the `scripts` folder.
+## List of figures and programs
 
-- **`contr_sim_breaks_fun.R`**: Data simulation function that generates panel data with structural breaks and outliers at specified sizes and locations.
+| Figure | Program | Output file |
+|----------|----------------------------------------------|----------------------------------------|
+| Figure 1 | `00_imom_pdf_fig_1.R` | `output/figure_1.pdf` |
+| Figure 2 | `11_simulation_figs_2-3-S4.R` (`FIGURE <- "2"`) | `output/simulation/figure_2.pdf` |
+| Figure 3 | `11_simulation_figs_2-3-S4.R` (`FIGURE <- "3"`) | `output/simulation/figure_3.pdf` |
+| Figure 4 | `21_emissions_figs_4-S7.R` (`FIGURE <- "4"`) | `output/emissions/figure_4.pdf` |
+| Figure S1 | `05_prior_rates_fig_S1.R` | `output/figure_S1.pdf` |
+| Figure S2 | `12_simulation_figs_S2-S3.R` (`FIGURE <- "S2"`) | `output/simulation/figure_S2.pdf` |
+| Figure S3 | `12_simulation_figs_S2-S3.R` (`FIGURE <- "S3"`) | `output/simulation/figure_S3.pdf` |
+| Figure S4 | `11_simulation_figs_2-3-S4.R` (`FIGURE <- "S4"`) | `output/simulation/figure_S4.pdf` |
+| Figure S5 | `13_simulation_figs_S5-S6.R` (`FIGURE <- "S5"`) | `output/simulation/figure_S5.pdf` |
+| Figure S6 | `13_simulation_figs_S5-S6.R` (`FIGURE <- "S6"`) | `output/simulation/figure_S6.pdf` |
+| Figure S7 | `21_emissions_figs_4-S7.R` (`FIGURE <- "S7"`) | `output/emissions/figure_S7.pdf` |
 
-- **`estimate_bisam_fun.R`**: Main estimation function for Bayesian structural break analysis. This is the key function of the repository.
+Inputs: Figures 2 and 3 use `output/simulation/2026-07-24_SD/`, Figure S4 uses `output/simulation/2026-07-24_BN/`, and Figures S5 and S6 use `output/simulation/2026-07-24_variations/`. Figures 4 and S7 use the estimation results in `output/emissions/2026-07-21/`, which `20_emissions_estimation.R` produces from `data/CO2DriversEU_dataset_CLEAN.csv` (with `FIGURE <- "4"` and `FIGURE <- "S7"`, respectively). Figures 1, S1, S2 and S3 need no input.
 
-- **`pip_window_fun.R`**: Calculates Joint Posterior Inclusion Probabilities (PIPs) and selects break points according to a specified threshold.
+The figure files are not included in the package: `main.R` creates them.
 
 
-## data
+# Instructions to replicators
 
-Contains the dataset on European transport emissions and relevant covariates as provided by Koch et al (2022a).
+1. Unzip the package and start R in its root folder (the folder that contains `main.R`). All programs use paths relative to this folder; in an interactive session, set it with `setwd()`.
+2. Install the required packages and the bundled `mombf` 3.5.4 (see *Software*).
+3. Run `Rscript main.R` (or `source("main.R")`). This creates Figures 1, 2, 3, 4 and S1–S7 in `output/`, `output/simulation/` and `output/emissions/`, and a log for each step plus `sessionInfo.txt` in `output/logs/`. Two options at the top of `main.R` control the optional steps:
+    - `RERUN_EMISSIONS_ESTIMATION` (default `FALSE`): if `TRUE`, re-estimates the models of Section 4 with `20_emissions_estimation.R` before drawing Figures 4 and S7. This overwrites the provided results in `output/emissions/2026-07-21/`.
+    - `RUN_FIGS_S2_S3` (default `TRUE`): draws Figures S2 and S3.
+4. Each program can also be run on its own from the root folder. In programs that draw more than one figure, set `FIGURE` (and, for the simulation figures, `DATE`, the date part of the results folder) at the top of the program.
 
+## Monte Carlo study (cluster)
 
-## scripts
+The programs in `scripts/adapted_for_cluster/` produce the results in `output/simulation/`. Each run of a program estimates one row of the configuration grid defined at its top (break size, design and replication number), given as the first command-line argument, e.g. `Rscript scripts/adapted_for_cluster/01_simulation_estimation_SD.R 17`; without an argument, row 1 is run.
 
-Contains scripts to estimate models for both the simulation study and the replication of the study by Koch et al (2022b). The subfolder `adapted_for_cluster` contains scripts adapted for the simulation study, together with an example `slurm` file for the setup and execution of code at a high-performance computing cluster.
+- `01_simulation_estimation_SD.R`: break sizes {0.5, 1, 1.5, 2, 3, 5, 10} (multiples of the error standard deviation) for a sparse design (four units with one break each) and a dense design (eight affected units, four with one break and four with two breaks); 1,400 tasks. Results: `output/simulation/2026-07-24_SD/`.
+- `02_simulation_estimation_BN.R`: break size 3 and 1 to 20 breaks; 2,000 tasks. Results: `output/simulation/2026-07-24_BN/`.
+- `03_simulation_estimation_variations.R`: break sizes {2, 3, 5} in the sparse and dense designs for 13 specifications (Figures S5 and S6): the baseline (`Nt = 30`, `Ni = 10`, `Nx = 0`, no fixed effects, no outlier check, `step_incl_prior = "bern"`, `sigma = "auto"`) and one change at a time: `Nt` = 50 or 100; `Ni` = 25 or 50; `Nx` = 1 or 2; unit, time or two-way fixed effects; `do_check_outlier = TRUE`; `step_incl_prior = "beta_bern"`; `sigma = 0.01`. The specification is set in the `config` block at the top of the program, and each specification is run as a separate job with 600 tasks. Results: `output/simulation/2026-07-24_variations/`.
+- `simulation_cluster_setup.slurm`: example SLURM job file. On the cluster, the programs read the core functions from `../code/` and write to `./results/<date>/`; adapt these paths and the `.libPaths()` call at the top of each program to the cluster at hand, and copy the results to `output/simulation/` before running the figure programs.
 
-See the section on Replication Instructions for a more detailed description.
+When run outside SLURM, the programs read the core functions from `R/` and write to `output/simulation_local/<date>/`, so the provided results are not overwritten. Each estimation of BISAM, GETS and adaptive LASSO takes about 200 seconds, so single replications can be checked on a laptop. `10_simulation_estimation_example.R` shows a single run with all options explained:
 
+- break environment: break size (`rel_effect`) and design (`setup`);
+- sample dimensions: numbers of units (`Ni`) and periods (`Nt`);
+- covariates and fixed effects: number of regressors (`Nx`) and fixed effects (`ife` for unit, `tfe` for time, both for two-way fixed effects);
+- outliers: whether outliers are included and checked (`do_check_outlier`);
+- BISAM prior on the inclusion probabilities: `bern` fixes them at 0.5, `beta-bern` uses a hierarchical Beta–Bernoulli prior;
+- GETS: significance level 0.01, with impulse indicator saturation.
 
-## output
+Each simulation run estimates the indicator-saturated model with BISAM, with the GETS block-search algorithm and with an adaptive LASSO (ALASSO), compares the detected breaks (exact date and within a window of ±1 period) with the simulated ones, and saves the comparison as an `.RDS` file.
 
-Contains all outputs necessary for the replication of the paper's results. This includes binary files containing the results for the simulation study and the replication of the results by Koch et al (2022b) as well as produced figures as presented in the main manuscript and the Online Appendix.
+## Random numbers
 
-Separate subfolders contain results and visualizations for the simulation study and the empirical study.
+`05_prior_rates_fig_S1.R` and `12_simulation_figs_S2-S3.R` set the random seed with `set.seed()`. The Monte Carlo programs in `scripts/adapted_for_cluster/` and the MCMC estimation in `20_emissions_estimation.R` do not set a seed. Re-running them gives results that differ from the provided results, and from the figures in the paper, by Monte Carlo error. Figures 2, 3, 4 and S4–S7 are reproduced exactly from the provided results in `output/simulation/` and `output/emissions/2026-07-21/`.
 
+## Notes on Figures 4 and S7
 
-# Replication Instructions
+Before plotting, `21_emissions_figs_4-S7.R` adjusts the GETS results by hand (block "Adapt GETS results"): it adds a step shift for Luxembourg in 2015 (coefficient −0.15) to the GETS breaks and removes the GETS outliers for Luxembourg.
 
-The individual files in the repository for the replication of results use relative paths to source other files. The working directory should be set to the root folder of the provided replication package (e.g., with `setwd()`).
 
+# References
 
-## Descriptive Graphs
+Crippa, M., G. Oreggioni, D. Guizzardi, M. Muntean, E. Schaaf, E. Lo Vullo, E. Solazzo, F. Monforti-Ferrario, J. G. J. Olivier and E. Vignati (2019). *Fossil CO~2~ and GHG Emissions of All World Countries*. Luxembourg: Publications Office of the European Union.
 
-- **00_imom_pdf_fig_1.R**: Creates Figure 1 of the main manuscript illustrating the probability density functions of the iMom prior for different scale parameters $\tau$.
+Koch, N., L. Naumann, F. Pretis, N. Ritter and M. Schwarz (2022a). Attributing agnostically detected large reductions in road CO~2~ emissions to policy mixes. *Nature Energy* 7, 844–853. <https://doi.org/10.1038/s41560-022-01095-6>
 
-- **05_prior_rates_fig_S1.R**: Creates Figure S1 of the Online Appendix that illustrates the rate of evidence accumulation for different specifications of the slab component for the step-shift design. It creates an intermediate RDS file `prior_rate_comparison.RDS` in the `output` folder, holding the numerical results.
+Koch, N., L. Naumann, F. Pretis, N. Ritter and M. Schwarz (2022b). Attributing agnostically-detected large reductions in road CO~2~ emissions to policy mixes (code and data), version v1 [data set]. Zenodo. <https://doi.org/10.5281/zenodo.6768563>
 
+Pretis, F. and M. Schwarz (2026). Discovering what mattered: detecting unknown treatment as breaks in panel models. SSRN working paper. <https://doi.org/10.2139/ssrn.4022745>
 
-## Simulation Study
+Rossell, D., J. D. Cook, D. Telesca, P. Roebuck, O. Abril and M. Torrens (2024). mombf: Model selection with Bayesian methods and information criteria. R package version 3.5.4. <https://CRAN.R-project.org/package=mombf>
 
-Most estimations for the simulation study are carried out at a high-performance computing cluster that allows for the distribution of parallel tasks across many instances. The folder `scripts/adapted_for_cluster` contains the specific files that were used to create the results stored as binary files as provided in the subfolders of `output/simulation`. This includes `R` files to be executed for estimation of specifications as well as an example `slurm` file that provides the structure to send jobs to the high-performance computing cluster used. The latter needs to be adapted to the specific cluster setup used together with lines 10-18 in the `R` files.
 
+# Contact
 
-- **10_simulation_estimation_example.R**: Provides an example file for an individual simulation run. Options that are adjustable (also in other simulation estimation files) include: 
-  - Break Environment: Break size (`rel_effect`), break environment (`setup`)
-  - Sample Dimensions: Number of cross-sectional units (`Ni`) and time periods (`Nt`)
-  - Covariates and fixed effects: Number of external regressors (`Nx`) and which fixed effects to use (`ife` for unit fixed effects, `tfe` for time fixed effects, both for two-way fixed effects)
-  - Outlier detection: Whether to include and check for outliers (`do_check_outlier`)
-  - BISAM-specific settings: Prior setup for prior inclusion probabilities (`bern` for fixing the prior inclusion probablities, defaults to 0.5; `beta-bern` to impose hierarchical Beta-Bernoulli setup)
-  - GETS-specific settings: $\alpha$-level of 0.01, with impulse indicator saturation.
-
-For all simulation results, the ISR model is estimated with the Bayesian approach proposed in the paper (BISAM), the block-search algorithm GETS, and an adaptive version of the LASSO (ALASSO). Detection results (exact-date and within a window of $\pm 1$) are compared to the true breaks as simulated and collected in a summary table. This summary table is saved as a binary file for further analyses and visualizations.
-
-To obtain the results necessary for the replication of figures 2, 3, S4, S5, and S6, the following files in the `scripts/adapted_for_cluster` folder need to be run first (potentially adapted to the user-specific setup): 
-
-- **01_simulation_estimation_SD.R**: Creates simulation results using different break sizes (\{0.5, 1, 1.5, 2, 3, 5, 10\}), expressed as multiples of the standard deviation of the error term, for a sparse environment with four units containing one break each, and a dense environment with eight affected units, four containing one break each and four containing two breaks each. Set `date` in line 34 to the current date, followed by suffix `_SD`.
-
-- **02_simulation_estimation_BN.R**: Creates simulation results using a break size of 3, expressed in terms of the standard deviation of the variance of the error term, varying the number of breaks present in the data on the set \{1,...,20\}. Set `date` in line 34 to the current date, followed by suffix `_BN`.
-
-- **03_simulation_estimation_variations.R**: Creates simulation results for break sizes (\{2, 3, 5\}) in a sparse and a dense break environment, varying different settings in the setup and estimation methods. See the description of the example simulation file above for an overview of the settings varied. Results are depicted in Figures S5 and S6 in the Online Appendix. Note that for each specification variation, the corresponding setting in lines 33-45 should be adapted before running the scripts for each setting individually. Set `date` in line 49 to the current date, followed by suffix `_variations`.
-
-- **simulation_cluster_setup.slurm**: Example file for the setup of running the other files in the directory on a high-performance computing cluster distributing the tasks on individual nodes.
-
-
-The following files then create the figures pertaining to the simulation study as presented in the manuscript and the Online Appendix. In each plotting script, set `DATE` to match the date component of the results folder under `output/simulation`, and set `FIGURE` to the desired figure identifier.
-
-- **11_simulation_figs_2-3-S4.R**: Creates figures 2 and 3 of the manuscript as well as figure S4 of the Online Appendix using results stored in the directory `output/simulation`. For figures 2 and 3 the code uses results stored for a certain date in the subdirectory with suffix `_SD`, for figure S4 it uses the subdirectory with suffix `_BN`. For this code to be executable, simulation results have to be obtained first or taken from the ones provided, see descriptions above.
-
-- **12_simulation_figs_S2-S3.R**: Creates figures S2 and S3 of the Online Appendix, showcasing the sparse and the dense break environments for simulations.
-
-- **13_simulation_figs_S5-S6.R**: Creates figures S5 and S6 of the Online Appendix using results stored in the directory `output/simulation`, showing the performance of BISAM relative to GETS for various additional settings (see description of adjustable options above). Reads in results stored for a certain date in the subdirectory with suffix `_variations`.
-
-
-## Empirical Study
-
-For creating either Figure 4 in the main manuscript or Figure S7 in the Online Appendix, the following scripts have to be run sequentially, with `FIGURE` set respectively in the code:
-
-- **20_emissions_estimation.R**: Estimates the ISR model using both the Bayesian approach proposed in the paper and the GETS procedure as described in Pretis and Schwarz (2026). With `FIGURE = "4"`, each prior inclusion probability is fixed at 0.5. With `FIGURE = "S7"` a hierarchical Beta-Bernoulli prior is used.
-
-- **21_emissions_figs_4-S7.R**: Creates the plots presented as Figure 4 in the main manuscript or Figure S7 in the Online Appendix based on estimation results from the previous file.
-
-
-## Expected Running Times
-
-The running times below were recorded using the hardware and software configuration specified above.
-
-For files run on the local setup:
-
-| Program                             | Expected Running Time (seconds) |
-|-------------------------------------|---------------------------------|
-| 00_imom_pdf_fig_1.R                 | <1                              |
-| 05_prior_rates_fig_S1.R             | 15                              |
-| 10_simulation_estimation_example.R  | 168                             |
-| 11_simulation_figs_2-3-S4.R         | 18 for Figs 2/3, 38 for Fig S4  |
-| 12_simulation_figs_S2-S3.R          | 408 for each figure             |
-| 13_simulation_figs_S5-S6.R          | 80 for each figure              |
-| 20_emissions_estimation.R           | 2500 for Fig 4, 3000 for Fig S7 |
-| 21_emissions_figs_4-S7.R            | 5 for each figure               |
-
-
-For files run on a high-performance computing cluster (approximate times denoted per replication run): 
-
-| Program                                | Expected Running Time (seconds) per job |
-|----------------------------------------|-----------------------------------------|
-| 01_simulation_estimation_SD.R          | 200                                     |
-| 02_simulation_estimation_BN.R          | 200                                     |
-| 03_simulation_estimation_variations.R  | 200-3000 depending on specification     |
-
-Total expected running times are highly dependent on the possibilities for distributing tasks among individual node instances.
-
-
-# Citations
-
-Koch, N., Naumann, L., Pretis, F., Ritter, N., & Schwarz, M. (2022a). Attributing agnostically-detected large reductions in road CO2 emissions to policy mixes (code and data) (Version v1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.6768563.
-
-Koch, N., Naumann, L., Pretis, F., Ritter, N., & Schwarz, M. (2022b). Attributing agnostically-detected large reductions in road CO2 emissions to policy mixes. Nature Energy, 7, 844–853. http://dx.doi.org/10.1038/s41560-022-01095-6
-
-Pretis, F., and Schwarz, M. (2026). Discovering What Mattered: Detecting Unknown Treatment as Breaks in Panel Models. SSRN. http://dx.doi.org/10.2139/ssrn.4022745 
-
-
-# News & Contact
-
-Updates and the latest version of the methodology introduced can be found in the [bisam](https://github.com/konradld/bisam) (Bayesian Indicator-Saturated Models) repository.
-
-For questions or comments, please email: [lucas.konrad@wu.ac.at](mailto:lucas.konrad@wu.ac.at) or [lukas.vashold@wu.ac.at](mailto:lukas.vashold@wu.ac.at).
-
+Lucas D. Konrad, <lucas.konrad@wu.ac.at>; Lukas Vashold, <lukas.vashold@wu.ac.at>.

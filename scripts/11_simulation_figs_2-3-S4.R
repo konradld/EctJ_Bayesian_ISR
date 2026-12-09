@@ -16,7 +16,7 @@ rm(list = ls())
 #                         USER CONFIGURATION
 # ==============================================================================
 
-FIGURE <- "2"          # 2 (sparse SD), 3 (dense SD), or S4 (BN)
+FIGURE <- Sys.getenv("BISAM_FIGURE", unset = "2")          # 2 (sparse SD), 3 (dense SD), or S4 (BN)
 DATE   <- "2026-07-24"
 
 # ==============================================================================

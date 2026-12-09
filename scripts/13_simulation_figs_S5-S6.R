@@ -17,7 +17,7 @@ rm(list = ls())
 #                         USER CONFIGURATION
 # ==============================================================================
 
-FIGURE <- "S5"          # S5 relative ratio, S6 differences in percentage points
+FIGURE <- Sys.getenv("BISAM_FIGURE", unset = "S5")          # S5 relative ratio, S6 differences in percentage points
 DATE   <- "2026-07-24"
 
 # ==============================================================================

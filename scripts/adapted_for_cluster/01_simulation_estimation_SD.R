@@ -9,9 +9,10 @@ rm(list = ls())
 
 # Get SLURM array ID
 run <- commandArgs(trailingOnly = TRUE)
-is_slurm <- if (length(run) > 0) TRUE else FALSE
-# code is to be run on a SLURM cluster. For illustration default to setting "1" if run locally 
-run_numeric <- if (is_slurm) as.numeric(run) else 1
+# running under SLURM if SLURM has set its job ID
+is_slurm <- nzchar(Sys.getenv("SLURM_JOB_ID"))
+# row of the configuration grid to run: first command-line argument (SLURM array task ID on the cluster), 1 if none is given
+run_numeric <- if (length(run) > 0) as.numeric(run[1]) else 1
 
 if(is_slurm) {
   .libPaths("~/R_LIBS")
@@ -486,11 +487,11 @@ if (is_slurm) {
   folder_path <- sprintf("./results/%s/gets_bisam_comparison_gets-%0.2f_bisam_prior-%s_tau-%s/",
                          conf$date, conf$gets_lvl, conf$sis_prior, conf$tau)
 } else {
-  folder_path <- sprintf("./Simulations/gets_bisam_comparison_gets-%0.2f_bisam_prior-%s_tau-%s/",
-                         conf$gets_lvl, conf$sis_prior, conf$tau)
+  folder_path <- sprintf("./output/simulation_local/%s/gets_bisam_comparison_gets-%0.2f_bisam_prior-%s_tau-%s/",
+                         conf$date, conf$gets_lvl, conf$sis_prior, conf$tau)
 }
 
-if (!dir.exists(folder_path)) {dir.create(folder_path)}
+if (!dir.exists(folder_path)) {dir.create(folder_path, recursive = TRUE)}
 
 file_name <- sprintf("breaksize-%0.1fSD_breaknumber-%s_rep%0.0f.RDS", conf$rel_effect, conf$setup, conf$number_reps)
 
