@@ -124,15 +124,9 @@ S2_TRUE <- ERROR_SD^2
 # DATA SIMULATION
 # ==============================================================================
 
-if (is_slurm) { # set to directory where core functions are located on cluster
-  source("../code/contr_sim_breaks_fun.R")
-  source("../code/estimate_bisam_fun.R")
-  source("../code/pip_window_fun.R")
-} else {
-  source("./R/contr_sim_breaks_fun.R")
-  source("./R/estimate_bisam_fun.R")
-  source("./R/pip_window_fun.R")
-}
+source("./R/contr_sim_breaks_fun.R")
+source("./R/estimate_bisam_fun.R")
+source("./R/pip_window_fun.R")
 
 sim <- contr_sim_breaks(
   n = Ni, 
@@ -521,7 +515,8 @@ break_comparison[,24] <- (all_t3 + break_comparison[,1]) == 2
 # Save Results
 #===============================================================================
 
-dir.create(sprintf("./results/%s/", conf$date), showWarnings = FALSE)
+folder_path <- sprintf("./output/simulation/%s/", conf$date)
+if (!dir.exists(folder_path)) {dir.create(folder_path, recursive = TRUE)}
 file_name <- sprintf("breaksize-%0.1fSD_breaknumber-%s_Nt-%s_Ni-%s_Nx-%s_ife-%s_tfe-%s_outl-%s_sprior-%s_sigma-%s_rep%0.0f.RDS", 
                      conf$rel_effect, conf$setup, conf$Nt, conf$Ni, conf$Nx, conf$ife, conf$tfe,
                      conf$do_check_outlier, conf$step_incl_prior, conf$sigma,

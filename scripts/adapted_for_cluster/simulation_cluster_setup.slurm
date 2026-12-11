@@ -5,8 +5,8 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --partition=short
-#SBATCH -o logs/%x_%A_%a.out
-#SBATCH -e logs/%x_%A_%a.err
+#SBATCH -o %x_%A_%a.out
+#SBATCH -e %x_%A_%a.err
 #SBATCH --mail-user= [YOUR E-MAIL]
 #SBATCH --mail-type=ALL
 #SBATCH --array=1-1400%400	         # number of tasks to run
@@ -19,5 +19,5 @@ echo "Allocated hosts: $SLURM_JOB_NODELIST"
 module load r-4.5.1-gcc-12.2.0-tfchyxd
 
 # Run the R script with array task ID and count
-srun Rscript 01_simulation_estimation_SD.R $SLURM_ARRAY_TASK_ID
+srun Rscript scripts/adapted_for_cluster/01_simulation_estimation_SD.R $SLURM_ARRAY_TASK_ID
 

@@ -42,7 +42,7 @@ The following hardware was used to generate the outputs included in the manuscri
 - Local environment (used for creation of paper figures):
   - Windows 11 Enterprise 25H2 (x64)
   - R (4.6.0)
-    - required packages: `mombf`, `sparseMatrixStats`, `mvtnorm`, `Matrix`, `matrixStats`, `dplyr`, `glmnet`, `RcppEigen`, `extraDistr`, `stringr`, `gets`, `getspanel`, `ggplot2`, `invgamma`
+    - required packages: `mombf`, `sparseMatrixStats`, `mvtnorm`, `Matrix`, `matrixStats`, `dplyr`, `glmnet`, `RcppEigen`, `extraDistr`, `stringr`, `gets`, `getspanel`, `ggplot2`, `invgamma`, `MatrixModels`, `fixest`, `forcats`
     - All packages except `mombf` and `sparseMatrixStats` can be installed using `install.packages("pkg-name")`.
     - `sparseMatrixStats` can be installed from Bioconductor with `remotes::install_bioc("sparseMatrixStats")`
     - Use bespoke `mombf` version 3.5.4 for exact reproduction of results (see installation instructions below). 
@@ -51,6 +51,7 @@ The following hardware was used to generate the outputs included in the manuscri
   - Linux 5.15.0.173.generic kernel
   - Ubuntu 22.04.5 LTS distribution
   - SLURM job scheduler
+  - R (4.5.1)
 
 
 # Repository Installation
@@ -140,7 +141,7 @@ To obtain the results necessary for the replication of figures 2, 3, S4, S5, and
 
 - **03_simulation_estimation_variations.R**: Creates simulation results for break sizes (\{2, 3, 5\}) in a sparse and a dense break environment, varying different settings in the setup and estimation methods. See the description of the example simulation file above for an overview of the settings varied. Results are depicted in Figures S5 and S6 in the Online Appendix. Note that for each specification variation, the corresponding setting in lines 33-45 should be adapted before running the scripts for each setting individually. Set `date` in line 49 to the current date, followed by suffix `_variations`.
 
-- **simulation_cluster_setup.slurm**: Example file for the setup of running the other files in the directory on a high-performance computing cluster distributing the tasks on individual nodes.
+- **simulation_cluster_setup.slurm**: Example file for the setup of running the other files in the directory on a high-performance computing cluster distributing the tasks on individual nodes. Jobs are submitted from the root folder of the replication package.
 
 
 The following files then create the figures pertaining to the simulation study as presented in the manuscript and the Online Appendix. In each plotting script, set `DATE` to match the date component of the results folder under `output/simulation`, and set `FIGURE` to the desired figure identifier.

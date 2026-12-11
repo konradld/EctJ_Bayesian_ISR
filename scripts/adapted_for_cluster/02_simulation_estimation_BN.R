@@ -85,15 +85,9 @@ S2_TRUE <- ERROR_SD^2
 # DATA SIMULATION
 # ==============================================================================
 
-if (is_slurm) { # set to directory where core functions are located on cluster
-  source("../code/contr_sim_breaks_fun.R")
-  source("../code/estimate_bisam_fun.R")
-  source("../code/pip_window_fun.R")
-} else {
-  source("./Functions/contr_sim_breaks_fun.R")
-  source("./Functions/estimate_bisam_fun.R")
-  source("./Functions/pip_window_fun.R")
-}
+source("./R/contr_sim_breaks_fun.R")
+source("./R/estimate_bisam_fun.R")
+source("./R/pip_window_fun.R")
 
 sim <- contr_sim_breaks(
   n = Ni, 
@@ -478,19 +472,10 @@ break_comparison[,24] <- (all_t3 + break_comparison[,1]) == 2
 # Save Results
 #===============================================================================
 
-if (is_slurm) {
-  dir.create(sprintf("./results/%s/", conf$date), showWarnings = FALSE)
-  
-  # dir.create(sprintf("./results/%s//", conf$date, conf$setup), showWarnings = FALSE)
-  
-  folder_path <- sprintf("./results/%s/gets_bisam_comparison_gets-%0.2f_bisam_prior-%s_tau-%s/",
-                         conf$date, conf$gets_lvl, conf$sis_prior, conf$tau)
-} else {
-  folder_path <- sprintf("./Simulations/gets_bisam_comparison_gets-%0.2f_bisam_prior-%s_tau-%s/",
-                         conf$gets_lvl, conf$sis_prior, conf$tau)
-}
+folder_path <- sprintf("./output/simulation/%s/gets_bisam_comparison_gets-%0.2f_bisam_prior-%s_tau-%s/",
+                       conf$date, conf$gets_lvl, conf$sis_prior, conf$tau)
 
-if (!dir.exists(folder_path)) {dir.create(folder_path)}
+if (!dir.exists(folder_path)) {dir.create(folder_path, recursive = TRUE)}
 
 file_name <- sprintf("breaksize-%0.1fSD_breaknumber-%s_rep%0.0f.RDS", conf$rel_effect, conf$setup, conf$number_reps)
 
