@@ -6,7 +6,7 @@ rm(list = ls())
 
 #===============================================================================
 #           Which Figure to replicate (see paper for numbering)
-              FIGURE <- Sys.getenv("BISAM_FIGURE", unset = "4") # 4 for figure in main test, S7 for appendix
+              FIGURE <- "4" # 4 for figure in main test, S7 for appendix
               DATE <- "2026-07-21"
 #===============================================================================
 

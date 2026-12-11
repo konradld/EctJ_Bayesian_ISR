@@ -9,10 +9,9 @@ rm(list = ls())
 
 # Get SLURM array ID
 run <- commandArgs(trailingOnly = TRUE)
-# running under SLURM if SLURM has set its job ID
-is_slurm <- nzchar(Sys.getenv("SLURM_JOB_ID"))
-# row of the configuration grid to run: first command-line argument (SLURM array task ID on the cluster), 1 if none is given
-run_numeric <- if (length(run) > 0) as.numeric(run[1]) else 1
+is_slurm <- if (length(run) > 0) TRUE else FALSE
+# code is to be run on a SLURM cluster. For illustration default to setting "1" if run locally 
+run_numeric <- if (is_slurm) as.numeric(run) else 1
 
 if(is_slurm) {
   .libPaths("~/R_LIBS")
@@ -31,8 +30,8 @@ config <- expand.grid(
   rel_effect = c(2, 3, 5),
   tau = c(priorp2g(0.01, 1)),
   
-  Nt = 30, # change to 50, 100
-  Ni = 10, # change to 25, 50
+  Nt = 30, # change to 25, 50
+  Ni = 10, # change to 50, 100
   
   Nx = c(0), # change to 1, 2
   
@@ -42,7 +41,7 @@ config <- expand.grid(
   
   do_check_outlier = c(FALSE), # change to TRUE
   
-  step_incl_prior = c("bern"), # change to "beta_bern"
+  step_incl_prior = c("bern"), # change to "beta-bern"
   sigma = "auto", # change to 0.01 
   
   number_reps = 1:100,
@@ -522,9 +521,7 @@ break_comparison[,24] <- (all_t3 + break_comparison[,1]) == 2
 # Save Results
 #===============================================================================
 
-folder_path <- if (is_slurm) sprintf("./results/%s/", conf$date) else
-  sprintf("./output/simulation_local/%s/", conf$date)
-dir.create(folder_path, recursive = TRUE, showWarnings = FALSE)
+dir.create(sprintf("./results/%s/", conf$date), showWarnings = FALSE)
 file_name <- sprintf("breaksize-%0.1fSD_breaknumber-%s_Nt-%s_Ni-%s_Nx-%s_ife-%s_tfe-%s_outl-%s_sprior-%s_sigma-%s_rep%0.0f.RDS", 
                      conf$rel_effect, conf$setup, conf$Nt, conf$Ni, conf$Nx, conf$ife, conf$tfe,
                      conf$do_check_outlier, conf$step_incl_prior, conf$sigma,
