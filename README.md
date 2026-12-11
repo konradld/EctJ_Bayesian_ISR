@@ -91,6 +91,27 @@ Contains the core functions used to simulate data, estimate the Bayesian ISR mod
 
 Contains the dataset on European transport emissions and relevant covariates as provided by Koch et al (2022a).
 
+`CO2DriversEU_dataset_CLEAN.csv` is a country-year panel of 31 European countries for 1969–2018 (1,550 rows). Missing values are coded `NA`. The variables are:
+
+| Variable | Description |
+|----------|-------------|
+| (first, unnamed column) | Row index |
+| `country` | Country name |
+| `year` | Year |
+| `gdp` | Gross domestic product |
+| `pop` | Population |
+| `transport.emissions` | Road transport CO2 emissions (EDGAR) |
+| `lgdp`, `lpop`, `ltransport.emissions` | Natural logarithms of `gdp`, `pop` and `transport.emissions` |
+| `const` | Constant (equal to 1) |
+| `L1.ltransport.emissions`, `L1.lgdp`, `L1.lpop` | First lags of `ltransport.emissions`, `lgdp` and `lpop` |
+| `lgdp_sq` | Square of `lgdp` |
+| `transport.emissions_pc` | `transport.emissions` divided by `pop` |
+| `ltransport.emissions_pc`, `L1.ltransport.emissions_pc` | Natural logarithm of `transport.emissions_pc` and its first lag |
+| `lgdp_EU15`, `lgdpsq_EU15`, `lpop_EU15` | `lgdp`, `lgdp_sq` and `lpop` for the 15 EU15 countries, 0 for all other countries |
+| `lgdp_EU16`, `lgdpsq_EU16`, `lpop_EU16` | `lgdp`, `lgdp_sq` and `lpop` for the other 16 countries, 0 for the EU15 countries |
+
+The analysis uses `ltransport.emissions`, `lgdp`, `lgdp_sq` and `lpop` for the EU15 countries from 1995 to 2018. Units and original sources of `gdp`, `pop` and `transport.emissions` are documented in Koch et al (2022b).
+
 
 ## scripts
 
