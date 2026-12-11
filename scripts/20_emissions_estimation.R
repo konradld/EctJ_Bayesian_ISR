@@ -22,6 +22,8 @@ library(getspanel)
 library(Matrix)
 library(mombf)
 
+set.seed(20261210) # submission date
+
 beta_prior <- "f"
 beta_scale <- 10
 check_outl <- TRUE

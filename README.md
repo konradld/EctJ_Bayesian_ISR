@@ -42,7 +42,7 @@ The following hardware was used to generate the outputs included in the manuscri
 - Local environment (used for creation of paper figures):
   - Windows 11 Enterprise 25H2 (x64)
   - R (4.6.0)
-    - required packages: `mombf`, `sparseMatrixStats`, `mvtnorm`, `Matrix`, `matrixStats`, `dplyr`, `glmnet`, `RcppEigen`, `extraDistr`, `stringr`, `gets`, `getspanel`, `ggplot2`, `invgamma`, `MatrixModels`, `fixest`, `forcats`
+    - required packages (versions used): `mombf` (3.5.4), `sparseMatrixStats` (1.24.0), `mvtnorm` (1.4.2), `Matrix` (1.7.6), `matrixStats` (1.5.0), `dplyr` (1.2.1), `glmnet` (5.0), `RcppEigen` (0.3.4.0.2), `extraDistr` (1.10.0), `stringr` (1.6.0), `gets` (0.40), `getspanel` (0.2.2), `ggplot2` (3.4.4), `invgamma` (1.2), `MatrixModels` (0.5.3), `fixest` (0.14.2), `forcats` (1.0.0)
     - All packages except `mombf` and `sparseMatrixStats` can be installed using `install.packages("pkg-name")`.
     - `sparseMatrixStats` can be installed from Bioconductor with `remotes::install_bioc("sparseMatrixStats")`
     - Use bespoke `mombf` version 3.5.4 for exact reproduction of results (see installation instructions below). 

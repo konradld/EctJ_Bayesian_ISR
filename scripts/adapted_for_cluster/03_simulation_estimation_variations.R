@@ -51,6 +51,7 @@ config <- expand.grid(
 )
 
 conf <- config[run_numeric,]
+set.seed(20261210 + run_numeric) # submission date, offset by task so replications differ
 
 # ==============================================================================
 # SIMULATION PARAMETERS
